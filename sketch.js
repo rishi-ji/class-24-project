@@ -1,66 +1,41 @@
-var box1,box2,box3,paper;
-var ground,engine,world
 const Engine = Matter.Engine;
 const World = Matter.World;
 const Bodies = Matter.Bodies;
 const Body = Matter.Body;
 
-
+var engine, world;
+var ground, paper, box1, box2, box3;
 
 function setup() {
-	createCanvas(800, 700);
+  createCanvas(800, 700);
+  engine = Engine.create();
+  world = engine.world;
 
+  ground = Bodies.rectangle(400, 690, 800, 20, {isStatic: true});
+  World.add(world, ground);
 
-	engine = Engine.create();
-	world = engine.world;
-
-	
-	
-    var  ground_option={
-      isStatic:true
-	}
-	
-	
-
-
-
-	//Create a Ground
-	ground = Bodies.rectangle(400, 690,800, 100 ,ground_option );
-     World.add(world, ground);
-
-	 paper=Bodies.circle(200,650,20)
-
-	 box1=new Dustbin(600,680,150,10)
-	 box2=new Dustbin(530,660,10,50)
-	 box3=new Dustbin(670,660,10,50)
-
-	 paper=new Paper(200,650,20,20)
+  paper = new Paper(200, 600, 20);
+  box1 = new Dustbin(600, 670, 150, 20);
+  box2 = new Dustbin(530, 630, 20, 100);
+  box3 = new Dustbin(670, 630, 20, 100);
 }
-
-paper=new Paper(200,650,20,20)
 
 function draw() {
-	background(173,234,250);
-	Engine.update(engine);
-	rectMode(CENTER);
-	rect(ground.position.x,ground.position.y,800,10)
+  background(173, 234, 250);
+  Engine.update(engine);
 
-	box1.display();
-	box2.display();
-	box3.display();
+  rectMode(CENTER);
+  fill(120, 80, 40);
+  rect(ground.position.x, ground.position.y, 800, 20);
 
-  ellipseMode(RADIUS)
-  ellipse(paper.position.x,paper.position.y,20,20)
-
-  
+  box1.display();
+  box2.display();
+  box3.display();
+  paper.display();
 }
 
-function keyPressed(){
-
-if(keyCode===UP_ARROW){
-
-Matter.Body.applyForce(paper.body,paper.position,{x:85,y:-85})
-
+function keyPressed() {
+  if (keyCode === UP_ARROW) {
+    Body.applyForce(paper.body, paper.body.position, {x: paper.body.mass * 0.028, y: -paper.body.mass * 0.048});
+  }
 }
-}
-
